@@ -5,7 +5,7 @@
 import { ApiError } from "@/lib/api";
 
 export const DEMO_PASSWORD = "demo-password-2026";
-const KEY = "shoppilot-demo-v2";
+const KEY = "shoppilot-demo-v3";
 
 const PERMS: Record<string, string[]> = (() => {
   const all = ["product.read", "product.write", "category.write", "inventory.read", "inventory.adjust", "sale.create", "sale.read", "sale.discount", "sale.refund", "customer.read", "customer.write", "supplier.read", "supplier.write", "purchase.read", "purchase.write", "purchase.receive", "expense.read", "expense.write", "report.read", "employee.read", "employee.write", "business.settings", "audit.read", "notification.read", "announcement.write"];
@@ -63,11 +63,11 @@ function seed(): State {
   st.suppliers = [{ id: 1, name: "Metro Wholesale", contactPerson: "Imran Sheikh", phone: "042 111 000 111", email: null, address: null, isActive: true }, { id: 2, name: "Fresh Dairy Co.", contactPerson: "Zara Malik", phone: "0333 9988776", email: null, address: null, isActive: true }];
   const recipe: [number, number[], number[]][] = [[9, [1, 4], [2, 1]], [8, [6, 9], [3, 2]], [7, [1, 7, 9], [4, 2, 3]], [6, [4, 2], [1, 6]], [5, [7, 5], [4, 1]], [4, [1, 3, 6], [5, 1, 2]], [3, [9, 8], [6, 4]], [2, [4, 1, 7], [1, 3, 2]], [1, [6, 2], [2, 5]], [0, [1, 9, 3], [3, 2, 1]]];
   recipe.forEach(([ago, ids, qs], n) => {
-    const items: SaleItem[] = ids.map((pid, k) => { const p = st.products.find((x) => x.id === pid)!; const q = qs[k] * 1000; const g = divRound(p.price * q, 1000); return { id: st.seq++, productId: pid, name: p.name, qty: q, unitPrice: p.price, unitCost: p.purchase, discount: 0, tax: 0, lineTotal: g, returned: 0 }; });
+    const items: SaleItem[] = ids.map((pid, k) => { const p = st.products.find((x) => x.id === pid)!; const q = qs[k] * 3000; const g = divRound(p.price * q, 1000); return { id: st.seq++, productId: pid, name: p.name, qty: q, unitPrice: p.price, unitCost: p.purchase, discount: 0, tax: 0, lineTotal: g, returned: 0 }; });
     const total = items.reduce((a, i) => a + i.lineTotal, 0);
     st.sales.push({ id: n + 1, no: `R-${String(n + 1).padStart(6, "0")}`, status: "completed", customerId: null, cashierId: 3, subtotal: total, discount: 0, tax: 0, total, paid: total, refunded: 0, createdAt: iso(ago, 9 + (n % 8)), items, payments: [{ method: n % 3 === 0 ? "card_manual" : "cash", direction: "in", amount: total }] });
   });
-  st.expenses = [{ id: 1, category: "Rent", description: "Shop rent", amount: 4500000, expenseDate: iso(12).slice(0, 10) }, { id: 2, category: "Utilities", description: "Electricity", amount: 1250000, expenseDate: iso(6).slice(0, 10) }, { id: 3, category: "Salaries", description: "Part-time helper", amount: 2000000, expenseDate: iso(2).slice(0, 10) }];
+  st.expenses = [{ id: 1, category: "Rent", description: "Shop rent", amount: 250000, expenseDate: iso(12).slice(0, 10) }, { id: 2, category: "Utilities", description: "Electricity", amount: 80000, expenseDate: iso(6).slice(0, 10) }, { id: 3, category: "Salaries", description: "Part-time helper", amount: 120000, expenseDate: iso(2).slice(0, 10) }];
   st.purchases = [{ id: 1, number: "PO-000001", supplierId: 1, status: "received", invoiceRef: "MW-5521", total: 8700000, paid: 8700000, createdAt: iso(14), receivedAt: iso(13), items: [{ id: 9001, productId: 4, qty: 60000, unitCost: 145000, lineTotal: 8700000 }] }];
   st.notifications = [
     { id: 1, userId: 1, kind: "low_stock", title: "Low stock: Potato Chips", body: "Potato Chips (CHIPS) is down to 3.000.", isRead: false, createdAt: iso(0, 8) },
