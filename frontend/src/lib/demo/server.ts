@@ -5,7 +5,7 @@
 import { ApiError } from "@/lib/api";
 
 export const DEMO_PASSWORD = "demo-password-2026";
-const KEY = "shoppilot-demo-v1";
+const KEY = "shoppilot-demo-v2";
 
 const PERMS: Record<string, string[]> = (() => {
   const all = ["product.read", "product.write", "category.write", "inventory.read", "inventory.adjust", "sale.create", "sale.read", "sale.discount", "sale.refund", "customer.read", "customer.write", "supplier.read", "supplier.write", "purchase.read", "purchase.write", "purchase.receive", "expense.read", "expense.write", "report.read", "employee.read", "employee.write", "business.settings", "audit.read", "notification.read", "announcement.write"];
@@ -43,7 +43,7 @@ const iso = (daysAgo = 0, hour = 10) => { const d = new Date(); d.setUTCDate(d.g
 
 function seed(): State {
   const st: State = {
-    seq: 1000, business: { name: "Raza General Store", currency: "PKR", defaultTaxRate: "0", allowNegativeStock: false },
+    seq: 1000, business: { name: "Malik Bilad Store", currency: "PKR", defaultTaxRate: "0", allowNegativeStock: false },
     categories: [], products: [], moves: [], customers: [], suppliers: [], sales: [], purchases: [], expenses: [], notifications: [], audit: [],
     users: [
       { id: 1, email: "owner@example.com", fullName: "Amina Raza", role: "owner", isActive: true, lastLoginAt: null },
