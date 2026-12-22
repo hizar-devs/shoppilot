@@ -25,4 +25,4 @@
 - **No two-factor authentication**, no password-breach check.
 - **PostgreSQL Row-Level Security is not enabled.** Isolation relies on the application layer plus composite foreign keys.
 - **Product image upload is not implemented** (only a path column exists).
-- Docker and PostgreSQL were not available on the development PC; they are verified by CI (see TESTING.md).
+- The backend tests, migrations and browser tests run on PostgreSQL 17 in CI. The Docker images and `docker-compose.yml` have **not** been built or run anywhere yet (Docker is not installed on the development PC).
