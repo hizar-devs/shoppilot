@@ -1,0 +1,35 @@
+# docker compose up --build        (needs a .env file next to this one; see .env.example)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shoppilot
+      POSTGRES_USER: shoppilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shoppilot -d shoppilot"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped            # no ports published: only the backend can reach the database
+
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      DATABASE_URL: postgresql://shoppilot:${POSTGRES_PASSWORD}@db:5432/shoppilot
+      FRONTEND_ORIGIN: ${PUBLIC_URL:-http://localhost:3000}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped            # not published either: browsers reach it through the frontend's /api proxy
+
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
